@@ -13,7 +13,7 @@ I used Ionic and Angular to make my mobile application (Whats in my Fridge). In 
 
 2. How can we run your app? Let us know any packages that need to be installed, what folder to start in, and either what file to open or what command(s) to run.
 
-To run my app, Node.js and npm should be installed. If these are inatalled and cloned the repository, open the terminal and get into the Whats-in-my-fridge folder. 
+To run my app, Node.js(Version of 24.15.0 and later version) and npm should be installed. If these are installed and cloned the repository, open the terminal and navigate to the Whats-in-my-fridge folder. 
 
 Instruction:
 cd Whats-in-my-fridge
