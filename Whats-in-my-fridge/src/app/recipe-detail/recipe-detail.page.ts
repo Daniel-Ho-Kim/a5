@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import type { OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {
   IonHeader,
@@ -29,7 +30,7 @@ import { Storage } from '../services/storage';
     IonCheckbox
   ],
 })
-export class RecipeDetailPage {
+export class RecipeDetailPage implements OnInit {
 
   meal = signal<any>(null);
   ingredients = signal<string[]>([]);
@@ -44,9 +45,9 @@ export class RecipeDetailPage {
     private storageService: Storage
   ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
 
-    var id = this.route.snapshot.paramMap.get('id');
+    const id = this.route.snapshot.paramMap.get('id');
 
     if (id !== null) {
       this.loadRecipe(id);
@@ -55,7 +56,7 @@ export class RecipeDetailPage {
     }
   }
 
-  loadRecipe(id: string) {
+  loadRecipe(id: string): void {
 
     this.message.set('Loading recipe...');
 
@@ -79,15 +80,15 @@ export class RecipeDetailPage {
       });
   }
 
-  loadIngredients() {
+  loadIngredients(): void {
 
-    var ingredientList: string[] = [];
-    var checkedList: boolean[] = [];
+    const ingredientList: string[] = [];
+    const checkedList: boolean[] = [];
 
-    for (var i = 1; i <= 20; i++) {
+    for (let i = 1; i <= 20; i++) {
 
-      var ingredient = this.meal()['strIngredient' + i];
-      var measure = this.meal()['strMeasure' + i];
+      const ingredient = this.meal()['strIngredient' + i];
+      const measure = this.meal()['strMeasure' + i];
 
       if (ingredient && ingredient.trim() !== '') {
 
@@ -105,11 +106,11 @@ export class RecipeDetailPage {
     this.checkedIngredients.set(checkedList);
   }
 
-  toggleIngredient(index: number) {
+  toggleIngredient(index: number): void {
 
-    var checkedList: boolean[] = [];
+    const checkedList: boolean[] = [];
 
-    for (var i = 0; i < this.checkedIngredients().length; i++) {
+    for (let i = 0; i < this.checkedIngredients().length; i++) {
 
       if (i === index) {
         checkedList.push(!this.checkedIngredients()[i]);
@@ -122,13 +123,13 @@ export class RecipeDetailPage {
     this.checkedIngredients.set(checkedList);
   }
 
-  getCheckedCount() {
+  getCheckedCount(): number {
 
-    var count = 0;
+    let count = 0;
 
-    for (var i = 0; i < this.checkedIngredients().length; i++) {
+    for (const checked of this.checkedIngredients()) {
 
-      if (this.checkedIngredients()[i] === true) {
+      if (checked === true) {
         count++;
       }
 
@@ -137,11 +138,11 @@ export class RecipeDetailPage {
     return count;
   }
 
-  async saveRecipe() {
+  async saveRecipe(): Promise<void> {
 
     if (this.meal() !== null) {
 
-      var saved = await this.storageService.saveRecipe(this.meal());
+      const saved = await this.storageService.saveRecipe(this.meal());
 
       if (saved === true) {
         this.saveMessage.set('Recipe saved successfully!');

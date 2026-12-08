@@ -1,5 +1,6 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import type { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -10,25 +11,25 @@ export class Recipe {
 
   constructor(private http: HttpClient) {}
 
-  searchByIngredient(ingredient: string) {
+  searchByIngredient(ingredient: string): Observable<any> {
     return this.http.get<any>(
       this.baseUrl + '/filter.php?i=' + ingredient
     );
   }
 
-  searchByName(name: string) {
+  searchByName(name: string): Observable<any> {
     return this.http.get<any>(
       this.baseUrl + '/search.php?s=' + name
     );
   }
 
-  searchByCategory(category: string) {
+  searchByCategory(category: string): Observable<any> {
     return this.http.get<any>(
       this.baseUrl + '/filter.php?c=' + category
     );
   }
 
-  getRecipeDetails(id: string) {
+  getRecipeDetails(id: string): Observable<any> {
     return this.http.get<any>(
       this.baseUrl + '/lookup.php?i=' + id
     );

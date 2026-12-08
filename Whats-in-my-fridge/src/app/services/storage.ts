@@ -8,9 +8,9 @@ export class Storage {
 
   constructor() {}
 
-  async getSavedRecipes() {
+  async getSavedRecipes(): Promise<any[]> {
 
-    var result = await Preferences.get({
+    const result = await Preferences.get({
       key: 'savedRecipes'
     });
 
@@ -21,18 +21,18 @@ export class Storage {
     return JSON.parse(result.value);
   }
 
-  async saveRecipe(meal: any) {
+  async saveRecipe(meal: any): Promise<boolean> {
 
-    var savedRecipes = await this.getSavedRecipes();
+    const savedRecipes = await this.getSavedRecipes();
 
-    for (var i = 0; i < savedRecipes.length; i++) {
+    for (const savedRecipe of savedRecipes) {
 
-      if (savedRecipes[i].idMeal === meal.idMeal) {
+      if (savedRecipe.idMeal === meal.idMeal) {
         return false;
       }
     }
 
-    var recipe = {
+    const recipe = {
       idMeal: meal.idMeal,
       strMeal: meal.strMeal,
       strMealThumb: meal.strMealThumb
@@ -48,11 +48,11 @@ export class Storage {
     return true;
   }
 
-  async removeRecipe(id: string) {
+  async removeRecipe(id: string): Promise<void> {
 
-    var savedRecipes = await this.getSavedRecipes();
+    const savedRecipes = await this.getSavedRecipes();
 
-    for (var i = 0; i < savedRecipes.length; i++) {
+    for (let i = 0; i < savedRecipes.length; i++) {
 
       if (savedRecipes[i].idMeal === id) {
         savedRecipes.splice(i, 1);

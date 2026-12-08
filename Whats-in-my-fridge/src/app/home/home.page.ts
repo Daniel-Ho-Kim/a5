@@ -11,9 +11,9 @@ import {
   IonFooter
 } from '@ionic/angular';
 
-import { Recipe } from '../services/recipe';
-import { RecipeCardComponent } from '../components/recipe-card/recipe-card.component';
 import { NavigationComponent } from '../components/navigation/navigation.component';
+import { RecipeCardComponent } from '../components/recipe-card/recipe-card.component';
+import { Recipe } from '../services/recipe';
 
 @Component({
   selector: 'app-home',
@@ -54,21 +54,21 @@ export class HomePage {
 
   constructor(private recipeService: Recipe) {}
 
-  selectIngredient(name: string) {
+  selectIngredient(name: string): void {
 
     this.ingredient = name;
 
     this.searchRecipes();
   }
 
-  resetSearch() {
+  resetSearch(): void {
 
     this.ingredient = '';
     this.meals.set([]);
     this.message.set('');
   }
 
-  searchRecipes() {
+  searchRecipes(): void {
 
     this.meals.set([]);
     this.message.set('');

@@ -16,7 +16,6 @@ import { NavigationComponent } from '../components/navigation/navigation.compone
 import { RecipeCardComponent } from '../components/recipe-card/recipe-card.component';
 import { Storage } from '../services/storage';
 
-
 @Component({
   selector: 'app-saved',
   templateUrl: './saved.page.html',
@@ -46,19 +45,19 @@ export class SavedPage {
     });
   }
 
-  async ionViewWillEnter() {
+  async ionViewWillEnter(): Promise<void> {
 
     await this.loadSavedRecipes();
   }
 
-  async loadSavedRecipes() {
+  async loadSavedRecipes(): Promise<void> {
 
-    var savedRecipes = await this.storageService.getSavedRecipes();
+    const savedRecipes = await this.storageService.getSavedRecipes();
 
     this.meals.set(savedRecipes);
   }
 
-  async removeRecipe(id: string) {
+  async removeRecipe(id: string): Promise<void> {
 
     await this.storageService.removeRecipe(id);
 

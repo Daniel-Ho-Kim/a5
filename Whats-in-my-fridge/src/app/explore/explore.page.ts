@@ -15,7 +15,6 @@ import { NavigationComponent } from '../components/navigation/navigation.compone
 import { RecipeCardComponent } from '../components/recipe-card/recipe-card.component';
 import { Recipe } from '../services/recipe';
 
-
 @Component({
   selector: 'app-explore',
   templateUrl: './explore.page.html',
@@ -53,7 +52,7 @@ export class ExplorePage {
 
   constructor(private recipeService: Recipe) {}
 
-  resetSearch() {
+  resetSearch(): void {
 
     this.recipeName = '';
     this.selectedCategory.set('');
@@ -61,7 +60,7 @@ export class ExplorePage {
     this.message.set('');
   }
 
-  searchRecipes() {
+  searchRecipes(): void {
 
     this.meals.set([]);
     this.message.set('');
@@ -93,7 +92,7 @@ export class ExplorePage {
       });
   }
 
-  searchCategory(category: string) {
+  searchCategory(category: string): void {
 
     this.recipeName = '';
     this.selectedCategory.set(category);
