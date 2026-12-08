@@ -8,10 +8,11 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 
 ## Project Basics
 1. What framework(s) did you use?
+
 I used Ionic and Angular to make my mobile application (Whats in my Fridge). In addition, I used TypeScript, HTML, and SCSS to implement the functionality and design. I also used Capacitor Preferences to save recipes to the user's device. 
 
-
 2. How can we run your app? Let us know any packages that need to be installed, what folder to start in, and either what file to open or what command(s) to run.
+
 To run my app, Node.js and npm should be installed. If these are inatalled and cloned the repository, open the terminal and get into the Whats-in-my-fridge folder. 
 
 Instruction:
@@ -23,11 +24,10 @@ After this, the application will automatically open in the browser. All the pack
 
 
 3. How long, in hours, did it take you to complete this assignment?
+
 It took approximately 20 hours to complete this assignment.
 
-
 4. What online resources did you consult when completing this assignment? List specific URLs, and cite example queries given to any AI tools.
-I used these online resources.
 
 TheMealDB API: https://www.themealdb.com/
 This is the public API that I used for my project.
