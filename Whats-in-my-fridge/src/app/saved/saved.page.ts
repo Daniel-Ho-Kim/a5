@@ -9,13 +9,13 @@ import {
   IonFooter,
   IonIcon
 } from '@ionic/angular';
-
 import { addIcons } from 'ionicons';
 import { trashOutline, bookmarkOutline } from 'ionicons/icons';
 
-import { Storage } from '../services/storage';
-import { RecipeCardComponent } from '../components/recipe-card/recipe-card.component';
 import { NavigationComponent } from '../components/navigation/navigation.component';
+import { RecipeCardComponent } from '../components/recipe-card/recipe-card.component';
+import { Storage } from '../services/storage';
+
 
 @Component({
   selector: 'app-saved',

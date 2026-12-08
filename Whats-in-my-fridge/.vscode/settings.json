@@ -9,5 +9,4 @@
     "@ionic/angular/types/ionic-angular-common.d.ts"
   ],
   "typescript.tsdk": "node_modules/typescript/lib",
-  "eslint.enable": false
 }
