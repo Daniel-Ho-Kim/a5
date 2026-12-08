@@ -1,0 +1,27 @@
+ion-card {
+    --background: white;
+  
+    margin: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    height: 100%;
+  }
+  
+  ion-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+  
+  ion-card-header {
+    min-height: 75px;
+    padding: 15px;
+  }
+  
+  ion-card-title {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    color: #234d36;
+    line-height: 1.4;
+  }

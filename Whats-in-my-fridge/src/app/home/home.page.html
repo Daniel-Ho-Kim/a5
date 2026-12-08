@@ -1,0 +1,104 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>What's in My Fridge?</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="home-container">
+
+    <h1>What's in your fridge?</h1>
+
+    <p>
+      Find recipes with ingredients
+      you already have.
+    </p>
+
+    <ion-item>
+      <ion-input
+        label="Ingredient"
+        placeholder="Enter an ingredient"
+        [(ngModel)]="ingredient">
+      </ion-input>
+    </ion-item>
+
+    <ion-button
+      expand="block"
+      [disabled]="message() === 'Searching for recipes...'"
+      (click)="searchRecipes()">
+      Find Recipes
+    </ion-button>
+
+    @if (meals().length > 0 || message() !== '') {
+
+      <ion-button
+        class="back-button"
+        expand="block"
+        fill="outline"
+        [disabled]="message() === 'Searching for recipes...'"
+        (click)="resetSearch()">
+
+        Back to Ingredients
+
+      </ion-button>
+
+    }
+
+    @if (meals().length === 0 && message() === '') {
+
+      <h2>Common Ingredients</h2>
+
+      <p>Select an ingredient.</p>
+
+      <div class="ingredient-list">
+
+        @for (item of commonIngredients; track item.name) {
+
+          <button
+            class="ingredient-button"
+            (click)="selectIngredient(item.name)">
+
+            <span class="ingredient-icon">
+              {{ item.icon }}
+            </span>
+
+            <span>{{ item.name }}</span>
+
+          </button>
+
+        }
+
+      </div>
+
+    }
+
+    <p>{{ message() }}</p>
+
+    @if (meals().length > 0) {
+
+      <h2>Search Results ({{ meals().length }})</h2>
+
+    }
+
+    <div class="recipe-list">
+
+      @for (meal of meals(); track meal.idMeal) {
+
+        <app-recipe-card
+          [name]="meal.strMeal"
+          [image]="meal.strMealThumb"
+          [id]="meal.idMeal">
+        </app-recipe-card>
+
+      }
+
+    </div>
+
+  </div>
+
+</ion-content>
+
+<ion-footer>
+  <app-navigation></app-navigation>
+</ion-footer>

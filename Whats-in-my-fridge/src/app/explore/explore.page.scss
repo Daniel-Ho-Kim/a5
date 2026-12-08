@@ -1,0 +1,113 @@
+ion-toolbar {
+    --background: #234d36;
+    --color: white;
+  }
+  
+  ion-content {
+    --background: #f8f5eb;
+    --color: #234d36;
+  }
+  
+  .explore-container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+  }
+  
+  h1 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: bold;
+  }
+  
+  h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-top: 25px;
+  }
+  
+  p {
+    color: #526357;
+    line-height: 1.5;
+  }
+  
+  ion-item {
+    --background: white;
+    --color: #234d36;
+  
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+    margin-top: 20px;
+  }
+  
+  .search-button {
+    --background: #234d36;
+    --color: white;
+  
+    margin-top: 15px;
+  }
+  
+  .back-button {
+    --background: transparent;
+    --color: #234d36;
+    --border-color: #234d36;
+  
+    margin-top: 10px;
+  }
+  
+  .category-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+  }
+  
+  .category-button {
+    background-color: white;
+    color: #234d36;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 25px 10px;
+    font-size: 16px;
+    cursor: pointer;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .category-icon {
+    font-size: 40px;
+  }
+  
+  .category-button:hover {
+    background-color: #e7eee5;
+  }
+  
+  .recipe-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  
+  @media (max-width: 400px) {
+    .recipe-list {
+      grid-template-columns: 1fr;
+    }
+  
+    .category-button {
+      font-size: 14px;
+      padding: 20px 10px;
+    }
+  }
+  
+  @media (min-width: 768px) {
+    .recipe-list {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  
+    .category-list {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }

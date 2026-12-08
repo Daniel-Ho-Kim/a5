@@ -1,0 +1,7 @@
+{
+  "name": "Whats-in-my-fridge",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

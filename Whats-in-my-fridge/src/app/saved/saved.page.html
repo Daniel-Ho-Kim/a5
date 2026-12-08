@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Saved Recipes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="saved-container">
+
+    <h1>Saved recipes</h1>
+
+    <p>Save to use the recipes later.</p>
+
+    @if (meals().length === 0) {
+
+      <div class="empty-message">
+
+        <ion-icon
+          class="empty-icon"
+          name="bookmark-outline">
+        </ion-icon>
+
+        <h2>No saved recipes yet</h2>
+
+        <p>
+          Find a recipe you like and save it here
+          for your next meal.
+        </p>
+
+        <ion-button
+          class="explore-button"
+          expand="block"
+          routerLink="/explore">
+
+          Explore Recipes
+
+        </ion-button>
+
+      </div>
+
+    } @else {
+
+      <h2>Saved Recipes ({{ meals().length }})</h2>
+
+      <div class="recipe-list">
+
+        @for (meal of meals(); track meal.idMeal) {
+
+          <div class="saved-recipe">
+
+            <app-recipe-card
+              [name]="meal.strMeal"
+              [image]="meal.strMealThumb"
+              [id]="meal.idMeal">
+            </app-recipe-card>
+
+            <ion-button
+              class="remove-button"
+              expand="block"
+              fill="outline"
+              (click)="removeRecipe(meal.idMeal)">
+
+              <ion-icon
+                name="trash-outline"
+                slot="start">
+              </ion-icon>
+
+              Remove
+
+            </ion-button>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+</ion-content>
+
+<ion-footer>
+  <app-navigation></app-navigation>
+</ion-footer>

@@ -1,0 +1,115 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Explore Recipes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="explore-container">
+
+    <h1>Discover by Category</h1>
+
+    <p>Explore new recipes by name or category.</p>
+
+    <ion-item>
+      <ion-input
+        label="Recipe"
+        placeholder="Enter a recipe name"
+        [(ngModel)]="recipeName">
+      </ion-input>
+    </ion-item>
+
+    <ion-button
+      class="search-button"
+      expand="block"
+      [disabled]="message() === 'Searching for recipes...'"
+      (click)="searchRecipes()">
+
+      Search Recipes
+
+    </ion-button>
+
+    @if (meals().length > 0 || message() !== '') {
+
+      <ion-button
+        class="back-button"
+        expand="block"
+        fill="outline"
+        [disabled]="message() === 'Searching for recipes...'"
+        (click)="resetSearch()">
+
+        Back to Categories
+
+      </ion-button>
+
+    }
+
+    @if (meals().length === 0 && message() === '') {
+
+      <h2>Browse by Category</h2>
+
+      <p>What type of food do you want?</p>
+
+      <div class="category-list">
+
+        @for (category of categories; track category.name) {
+
+          <button
+            class="category-button"
+            (click)="searchCategory(category.name)">
+
+            <span class="category-icon">
+              {{ category.icon }}
+            </span>
+
+            <span>{{ category.name }}</span>
+
+          </button>
+
+        }
+
+      </div>
+
+    }
+
+    <p>{{ message() }}</p>
+
+    @if (meals().length > 0) {
+
+      @if (selectedCategory() !== '') {
+
+        <h2>
+          {{ selectedCategory() }} Recipes
+          ({{ meals().length }})
+        </h2>
+
+      } @else {
+
+        <h2>Search Results ({{ meals().length }})</h2>
+
+      }
+
+    }
+
+    <div class="recipe-list">
+
+      @for (meal of meals(); track meal.idMeal) {
+
+        <app-recipe-card
+          [name]="meal.strMeal"
+          [image]="meal.strMealThumb"
+          [id]="meal.idMeal">
+        </app-recipe-card>
+
+      }
+
+    </div>
+
+  </div>
+
+</ion-content>
+
+<ion-footer>
+  <app-navigation></app-navigation>
+</ion-footer>

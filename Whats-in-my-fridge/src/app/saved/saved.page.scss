@@ -1,0 +1,100 @@
+ion-toolbar {
+    --background: #234d36;
+    --color: white;
+  }
+  
+  ion-content {
+    --background: #f8f5eb;
+    --color: #234d36;
+  }
+  
+  .saved-container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+  }
+  
+  h1 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: bold;
+  }
+  
+  h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 25px;
+  }
+  
+  p {
+    color: #526357;
+    line-height: 1.5;
+  }
+  
+  .empty-message {
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 30px 20px;
+    margin-top: 25px;
+    text-align: center;
+  }
+  
+  .empty-icon {
+    font-size: 60px;
+    color: #234d36;
+    margin-bottom: 10px;
+  }
+  
+  .empty-message h2 {
+    margin-top: 10px;
+  }
+  
+  .explore-button {
+    --background: #234d36;
+    --color: white;
+  
+    margin-top: 20px;
+  }
+  
+  .recipe-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  
+  .saved-recipe {
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 10px;
+  
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .saved-recipe app-recipe-card {
+    display: block;
+    flex: 1;
+  }
+  
+  .remove-button {
+    --background: transparent;
+    --color: #a33d3d;
+    --border-color: #a33d3d;
+  
+    margin-top: 10px;
+  }
+  
+  @media (max-width: 400px) {
+    .recipe-list {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (min-width: 768px) {
+    .recipe-list {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }

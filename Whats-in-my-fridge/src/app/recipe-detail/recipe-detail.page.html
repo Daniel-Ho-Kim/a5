@@ -1,0 +1,118 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Recipe Details</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="detail-container">
+
+    @if (message() !== '') {
+      <p>{{ message() }}</p>
+    }
+
+    @if (meal() !== null) {
+
+      <img
+        class="recipe-image"
+        [src]="meal().strMealThumb"
+        [alt]="meal().strMeal">
+
+      <h1>{{ meal().strMeal }}</h1>
+
+      <div class="recipe-tags">
+
+        <span>{{ meal().strCategory }}</span>
+
+        <span>{{ meal().strArea }}</span>
+
+      </div>
+
+      <ion-button
+        class="save-button"
+        expand="block"
+        (click)="saveRecipe()">
+
+        Save Recipe
+
+      </ion-button>
+
+      @if (saveMessage() !== '') {
+
+        <p class="save-message">
+          {{ saveMessage() }}
+        </p>
+
+      }
+
+      <div class="detail-section">
+
+        <h2>Ingredients</h2>
+
+        <p>Check off ingredients as you prepare them.</p>
+
+        <p class="ingredient-count">
+          {{ getCheckedCount() }} of
+          {{ ingredients().length }} ingredients ready
+        </p>
+
+        @if (ingredients().length > 0) {
+
+          <div class="progress-bar">
+
+            <div
+              class="progress-fill"
+              [style.width.%]="getCheckedCount() / ingredients().length * 100">
+            </div>
+
+          </div>
+
+        }
+
+        <div class="ingredient-list">
+
+          @for (ingredient of ingredients(); track $index) {
+
+            <div class="ingredient-row">
+
+              <ion-checkbox
+                [checked]="checkedIngredients()[$index]"
+                (ionChange)="toggleIngredient($index)"
+                labelPlacement="end">
+
+                <span [class.completed]="checkedIngredients()[$index]">
+                  {{ ingredient }}
+                </span>
+
+              </ion-checkbox>
+
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+      <div class="detail-section">
+
+        <h2>Instructions</h2>
+
+        <p class="instructions">
+          {{ meal().strInstructions }}
+        </p>
+
+      </div>
+
+    }
+
+  </div>
+
+</ion-content>
